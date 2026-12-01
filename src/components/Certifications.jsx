@@ -1,30 +1,36 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { Award, Calendar, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react'
+import { Award, Calendar, ChevronLeft, ChevronRight, ExternalLink, FileText } from 'lucide-react'
 import { CERTIFICATIONS } from '../data/portfolio'
 import PdfThumb from './PdfThumb'
 import './neon.css'
 
-const BASE = import.meta.env.BASE_URL
-// Nama file di folder public/previews/ (di GitHub: public/previews/...) diubah jadi alamat lengkap.
-// Link lengkap (https://...) dibiarkan apa adanya.
-const asset = (name) => (/^https?:\/\//i.test(name) ? name : `${BASE}previews/${encodeURIComponent(name)}`)
+const PdfPreviewModal = lazy(() => import('./PdfPreviewModal'))
 
-// Gambar kartu = `preview`. Yang dibuka saat kartu diklik = `file` (mis. PDF), kalau tidak ada maka gambar `preview` itu sendiri.
-// `link` (alamat luar) tetap didukung sebagai cadangan.
+const BASE = import.meta.env.BASE_URL
+// Nama file di folder public/Preview/ (di GitHub: public/Preview/...) diubah jadi alamat lengkap.
+// Link lengkap (https://...) dibiarkan apa adanya.
+const asset = (name) =>
+  /^https?:\/\//i.test(name)
+    ? name
+    : `${BASE}Preview/${name.split('/').map(encodeURIComponent).join('/')}`
+
+// Gambar kartu = `preview` (.webp). Yang dibuka saat kartu diklik = `file` (.pdf), kalau tidak ada maka fallback `thumb` / `link`.
 function certSources(cert) {
   const thumb = cert.preview ? asset(cert.preview) : null
-  const href = cert.file ? asset(cert.file) : thumb || cert.link || null
-  return { thumb, href }
+  const pdf = cert.file ? asset(cert.file) : null
+  const href = pdf || thumb || cert.link || null
+  return { thumb, pdf, href }
 }
 const NEON = { teal: '#2DD4BF', amber: '#FBBF24' }
 const MAX_TOPICS = 4
 
-function CertCard({ cert, offset, index, total, width, spacing, reduce, onSelect, wasDragged }) {
+function CertCard({ cert, offset, index, total, width, spacing, reduce, onSelect, onOpenPdf, wasDragged }) {
   const abs = Math.abs(offset)
   const active = offset === 0
   const neon = NEON[cert.color] || NEON.teal
-  const { thumb, href } = certSources(cert)
+  const { thumb, pdf, href } = certSources(cert)
+  const isPdf = Boolean(pdf)
   const Wrapper = active && href ? 'a' : 'div'
   const wrapperProps =
     active && href
@@ -32,9 +38,20 @@ function CertCard({ cert, offset, index, total, width, spacing, reduce, onSelect
           href,
           target: '_blank',
           rel: 'noreferrer',
-          'aria-label': `Buka sertifikat ${cert.title} dari ${cert.issuer} (tab baru)`,
-          // klik setelah menggeser kartu tidak boleh membuka link
-          onClick: (e) => wasDragged.current && e.preventDefault(),
+          'aria-label': isPdf
+            ? `Preview PDF sertifikat ${cert.title} dari ${cert.issuer}`
+            : `Buka sertifikat ${cert.title} dari ${cert.issuer} (tab baru)`,
+          // klik setelah menggeser kartu tidak boleh membuka preview/link; klik normal membuka preview PDF di web/mobile
+          onClick: (e) => {
+            if (wasDragged.current) {
+              e.preventDefault()
+              return
+            }
+            if (isPdf) {
+              e.preventDefault()
+              onOpenPdf({ cert, pdfUrl: pdf })
+            }
+          },
           draggable: false,
         }
       : {}
@@ -69,7 +86,14 @@ function CertCard({ cert, offset, index, total, width, spacing, reduce, onSelect
       data-active={active}
     >
       <Wrapper {...wrapperProps} className="group flex flex-col h-full focus-visible:outline-offset-[-4px]">
-        <PdfThumb src={thumb} title={cert.title} clickable={!!href} emoji={cert.badge} />
+        <PdfThumb
+          src={thumb}
+          title={cert.title}
+          clickable={!!href}
+          emoji={cert.badge}
+          label={isPdf ? 'PDF' : 'SERTIFIKAT'}
+          cta={isPdf ? 'Preview PDF' : 'Lihat sertifikat'}
+        />
 
         <div className="p-5 flex flex-col flex-1">
           <div className="flex items-start justify-between gap-3">
@@ -111,7 +135,15 @@ function CertCard({ cert, offset, index, total, width, spacing, reduce, onSelect
 
           {active && href && (
             <p className="mt-auto pt-5 text-xs font-mono flex items-center gap-1.5" style={{ color: neon }}>
-              Lihat sertifikat <ExternalLink className="w-3 h-3" aria-hidden="true" />
+              {isPdf ? (
+                <>
+                  Preview PDF <FileText className="w-3 h-3" aria-hidden="true" />
+                </>
+              ) : (
+                <>
+                  Lihat sertifikat <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                </>
+              )}
             </p>
           )}
         </div>
@@ -125,6 +157,7 @@ function CertCarousel() {
   const startAt = Math.max(0, CERTIFICATIONS.findIndex((c) => c.highlight))
   const [index, setIndex] = useState(startAt)
   const [stageW, setStageW] = useState(960)
+  const [openPdf, setOpenPdf] = useState(null)
   const stageRef = useRef(null)
   const wasDragged = useRef(false)
   const reduce = useReducedMotion()
@@ -193,24 +226,25 @@ function CertCarousel() {
               reduce={reduce}
               wasDragged={wasDragged}
               onSelect={() => go(i)}
+              onOpenPdf={setOpenPdf}
             />
           ))}
         </motion.div>
       </div>
 
-      {/* Kontrol: panah + titik (target sentuh 44px) */}
-      <div className="flex items-center justify-center gap-2">
+      {/* Kontrol: panah + titik (responsif di mobile dan desktop) */}
+      <div className="flex items-center justify-center gap-2 sm:gap-3">
         <button
           type="button"
           onClick={prev}
           disabled={index === 0}
           aria-label="Sertifikat sebelumnya"
-          className="w-11 h-11 flex items-center justify-center rounded-full border border-teal-500/25 text-teal-400 hover:border-teal-400 hover:shadow-[0_0_16px_rgba(45,212,191,0.35)] disabled:opacity-30 disabled:hover:shadow-none transition"
+          className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full border border-teal-500/25 text-teal-400 hover:border-teal-400 hover:shadow-[0_0_16px_rgba(45,212,191,0.35)] disabled:opacity-30 disabled:hover:shadow-none transition"
         >
           <ChevronLeft className="w-5 h-5" aria-hidden="true" />
         </button>
 
-        <div className="flex items-center">
+        <div className="flex flex-wrap items-center justify-center max-w-full">
           {CERTIFICATIONS.map((c, i) => (
             <button
               key={c.title}
@@ -218,11 +252,11 @@ function CertCarousel() {
               onClick={() => go(i)}
               aria-label={`Tampilkan sertifikat ${i + 1}: ${c.title}`}
               aria-current={i === index ? 'true' : undefined}
-              className="w-9 h-11 flex items-center justify-center"
+              className="w-6 sm:w-7 h-9 sm:h-11 flex items-center justify-center"
             >
               <span
                 className={`block h-2 rounded-full transition-all duration-300 ${
-                  i === index ? 'w-7 bg-teal-400 shadow-[0_0_10px_#2DD4BF]' : 'w-2 bg-slate-600'
+                  i === index ? 'w-6 bg-teal-400 shadow-[0_0_10px_#2DD4BF]' : 'w-2 bg-slate-600'
                 }`}
               />
             </button>
@@ -234,11 +268,31 @@ function CertCarousel() {
           onClick={next}
           disabled={index === total - 1}
           aria-label="Sertifikat berikutnya"
-          className="w-11 h-11 flex items-center justify-center rounded-full border border-teal-500/25 text-teal-400 hover:border-teal-400 hover:shadow-[0_0_16px_rgba(45,212,191,0.35)] disabled:opacity-30 disabled:hover:shadow-none transition"
+          className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full border border-teal-500/25 text-teal-400 hover:border-teal-400 hover:shadow-[0_0_16px_rgba(45,212,191,0.35)] disabled:opacity-30 disabled:hover:shadow-none transition"
         >
           <ChevronRight className="w-5 h-5" aria-hidden="true" />
         </button>
       </div>
+
+      <p className="text-center font-mono text-xs text-slate-400 mt-1">
+        {index + 1} / {total}
+      </p>
+
+      {openPdf && (
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-[100] bg-navy-900/80 backdrop-blur-md flex items-center justify-center font-mono text-xs text-teal-400">
+              Memuat preview PDF...
+            </div>
+          }
+        >
+          <PdfPreviewModal
+            cert={openPdf.cert}
+            pdfUrl={openPdf.pdfUrl}
+            onClose={() => setOpenPdf(null)}
+          />
+        </Suspense>
+      )}
     </div>
   )
 }

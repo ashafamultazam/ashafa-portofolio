@@ -36,7 +36,7 @@ const Ac = ({ children }) => <span className="text-teal-400 font-medium">{childr
 const highlights = [
   `${edu.degree} di ${edu.institution}, IPK ${edu.gpa}`,
   `${PROJECTS.length} proyek analisis data dengan SQL, Python, dan visualisasi`,
-  `${CERTIFICATIONS.length} pelatihan dan sertifikasi di bidang data dan AI`,
+  `${CERTIFICATIONS.length} sertifikat pelatihan, kompetensi, dan organisasi`,
   'Terbuka untuk magang dan posisi entry-level Data Analyst',
 ]
 
