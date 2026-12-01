@@ -3,22 +3,19 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { Award, Calendar, ChevronLeft, ChevronRight, ExternalLink, FileText } from 'lucide-react'
 import { CERTIFICATIONS } from '../data/portfolio'
 import PdfThumb from './PdfThumb'
+import { pdfUrl, thumbUrl } from '../lib/assets'
 import './neon.css'
 
 const PdfPreviewModal = lazy(() => import('./PdfPreviewModal'))
 
-const BASE = import.meta.env.BASE_URL
-// Nama file di folder public/Preview/ (di GitHub: public/Preview/...) diubah jadi alamat lengkap.
+// Path thumbnail (public/preview/thumb/) dan PDF (public/preview/) diatur di src/lib/assets.js.
 // Link lengkap (https://...) dibiarkan apa adanya.
-const asset = (name) =>
-  /^https?:\/\//i.test(name)
-    ? name
-    : `${BASE}Preview/${name.split('/').map(encodeURIComponent).join('/')}`
 
-// Gambar kartu = `preview` (.webp). Yang dibuka saat kartu diklik = `file` (.pdf), kalau tidak ada maka fallback `thumb` / `link`.
+// Gambar kartu = `preview` (.webp di public/preview/thumb/). Yang dibuka saat kartu diklik = `file` (.pdf di public/preview/),
+// kalau tidak ada maka fallback ke `thumb` / `link`.
 function certSources(cert) {
-  const thumb = cert.preview ? asset(cert.preview) : null
-  const pdf = cert.file ? asset(cert.file) : null
+  const thumb = thumbUrl(cert.preview)
+  const pdf = pdfUrl(cert.file)
   const href = pdf || thumb || cert.link || null
   return { thumb, pdf, href }
 }

@@ -134,8 +134,9 @@ export default function PdfPreviewModal({ cert, pdfUrl, onClose }) {
         setNumPages(doc.numPages)
         setLoading(false)
       })
-      .catch(() => {
+      .catch((err) => {
         if (!active) return
+        if (import.meta.env.DEV) console.warn('[PdfPreviewModal] PDF gagal dimuat:', pdfUrl, err)
         setError('Preview PDF gagal dimuat di viewer. Anda tetap bisa membuka atau mengunduh file PDF langsung.')
         setLoading(false)
       })

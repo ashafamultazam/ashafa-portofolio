@@ -21,7 +21,10 @@ export default function PdfThumb({ src, title, clickable, emoji, ratio = 'aspect
           loading="lazy"
           decoding="async"
           draggable={false}
-          onError={() => setFailed(true)}
+          onError={() => {
+            if (import.meta.env.DEV) console.warn('[PdfThumb] thumbnail tidak ditemukan:', src)
+            setFailed(true)
+          }}
           className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
         />
       ) : (

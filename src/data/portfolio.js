@@ -88,7 +88,7 @@ export const CERTIFICATIONS = [
     topics: ['AI Career Readiness', 'Generative AI', 'Digital Skills'],
     badge: '🌏',
     color: 'teal',
-    preview: 'thumbs/asean-ai-career.webp',
+    preview: 'asean-ai-career.webp',
     file: 'certificate_AI-career-readiness-ASEAN.pdf',
   },
   {
@@ -98,7 +98,7 @@ export const CERTIFICATIONS = [
     topics: ['AWS Cloud Foundation', 'Machine Learning', 'Generative AI', 'Data Analytics', 'Prompt Engineering'],
     badge: '☁️',
     color: 'amber',
-    preview: 'thumbs/aws-ai-academy.webp',
+    preview: 'aws-ai-academy.webp',
     file: 'Sertifikat AWS AI Academy - Ashafa Multazam.pdf',
   },
   {
@@ -108,7 +108,7 @@ export const CERTIFICATIONS = [
     topics: ['Data Analysis', 'Python', 'Data Visualization', 'SQL', 'Basic Statistics', 'Data Cleansing', 'Power BI', 'Google Collab'],
     badge: '🥇',
     color: 'amber',
-    preview: 'thumbs/sertif-msib.webp',
+    preview: 'sertif-msib.webp',
     file: 'sertif MSIB.pdf',
     link: 'https://drive.google.com/file/d/1Xlvs3Ct9decvMifMKXS2msD485TXeH5z/view?usp=drive_link',
     highlight: true,
@@ -120,8 +120,8 @@ export const CERTIFICATIONS = [
     topics: ['AI for Work', 'Career Readiness', 'Google AI Products', 'Final Project', 'Gamma AI', 'Gemini'],
     badge: '🤖',
     color: 'teal',
-    preview: 'thumbs/hacktiv8-google-ai.webp',
-    file: 'AI for Work & Career Readliness with Google AI Products - Hackactive8.pdf',
+    preview: 'hacktiv8-google-ai.webp',
+    file: 'hacktiv8-google-ai.pdf',
   },
   {
     title: 'Hackathon: Excel Challenge',
@@ -130,7 +130,7 @@ export const CERTIFICATIONS = [
     topics: ['Microsoft Excel', 'Data Analysis', 'Hackathon'],
     badge: '📊',
     color: 'amber',
-    preview: 'thumbs/dqlab-excel-hackathon.webp',
+    preview: 'dqlab-excel-hackathon.webp',
     file: 'certificate-DQLABHCKPREPLEDL (1).pdf',
   },
   {
@@ -140,7 +140,7 @@ export const CERTIFICATIONS = [
     topics: ['Data Analyst', 'Career Readiness', 'Recruitment'],
     badge: '🎯',
     color: 'teal',
-    preview: 'thumbs/halotech-data-analyst.webp',
+    preview: 'halotech-data-analyst.webp',
     file: 'Halo tech academy.pdf',
   },
   {
@@ -150,7 +150,7 @@ export const CERTIFICATIONS = [
     topics: ['TOEFL ITP', 'Listening', 'Structure & Written', 'Reading'],
     badge: '🌐',
     color: 'amber',
-    preview: 'thumbs/elt-unpad-toefl.webp',
+    preview: 'elt-unpad-toefl.webp',
     file: '261204635 E-Certificate ELT_TKBI 25 Juli 2026 Ashafa Multazam.pdf',
   },
   {
@@ -160,7 +160,7 @@ export const CERTIFICATIONS = [
     topics: ['Bahasa Jepang', 'LMS Training', 'Language'],
     badge: '🇯🇵',
     color: 'teal',
-    preview: 'thumbs/itsuki-japanese.webp',
+    preview: 'itsuki-japanese.webp',
     file: 'ITSUKI 2_ASHAFA MULTAZAM.pdf',
   },
   {
@@ -170,7 +170,7 @@ export const CERTIFICATIONS = [
     topics: ['Business English', 'Communication', 'Presentation'],
     badge: '🗣️',
     color: 'amber',
-    preview: 'thumbs/ikopin-english-business.webp',
+    preview: 'ikopin-english-business.webp',
     file: 'Sertif LC.pdf',
   },
   {
@@ -180,7 +180,7 @@ export const CERTIFICATIONS = [
     topics: ['Leadership', 'Organization', 'Sains Data'],
     badge: '🏛️',
     color: 'teal',
-    preview: 'thumbs/hima-sains-data.webp',
+    preview: 'hima-sains-data.webp',
     file: 'Sertif Hinpunan.pdf',
   },
   {
@@ -190,7 +190,7 @@ export const CERTIFICATIONS = [
     topics: ['Kompetensi Kerja', 'Produktivitas', '300 JP'],
     badge: '🔧',
     color: 'amber',
-    preview: 'thumbs/bbpvp-otomotif.webp',
+    preview: 'bbpvp-otomotif.webp',
     file: 'sertif blk.pdf',
   },
   {
@@ -200,7 +200,7 @@ export const CERTIFICATIONS = [
     topics: ['English Course', 'Reading & Writing', 'Speaking & Listening'],
     badge: '📘',
     color: 'teal',
-    preview: 'thumbs/mti-english.webp',
+    preview: 'mti-english.webp',
     file: 'mti.pdf',
   },
   {
@@ -210,7 +210,7 @@ export const CERTIFICATIONS = [
     topics: ['Public Speaking', 'Communication'],
     badge: '🎤',
     color: 'amber',
-    preview: 'thumbs/toketiv-public-speaking.webp',
+    preview: 'toketiv-public-speaking.webp',
     file: 'publik speaking.pdf',
     rotate: 90,
   },
@@ -221,7 +221,7 @@ export const CERTIFICATIONS = [
     topics: ['English Contest', 'Scrabble', 'Competition'],
     badge: '🏆',
     color: 'teal',
-    preview: 'thumbs/aseed-scrabble.webp',
+    preview: 'aseed-scrabble.webp',
     file: 'aseed.pdf',
     rotate: 90,
   },
