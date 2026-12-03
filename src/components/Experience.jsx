@@ -14,12 +14,31 @@ import './neon.css'
 
 const PREVIEW_POINTS = 3
 
-// tahun terbesar di teks periode ("Oktober 2023 – Desember 2024" => 2024), dipakai untuk mengurutkan
-const endYear = (period = '') => Math.max(0, ...(period.match(/\d{4}/g) || []).map(Number))
+// Urutan: yang terbaru di atas. Periode boleh ditulis bebas ("Februari 2026 – Maret 2026",
+// "November 2026 – Saat ini", "2022 – 2023"). Bulan ikut dibandingkan (bukan hanya tahun),
+// dan "Saat ini / Sekarang / Present" dianggap paling baru.
+const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, mei: 5, may: 5, jun: 6, jul: 7, agu: 8, aug: 8, sep: 9, okt: 10, oct: 10, nov: 11, des: 12, dec: 12 }
+const ONGOING = /saat ini|sekarang|present|now|current/i
+
+function monthIndex(text, fallbackMonth) {
+  const year = text.match(/\d{4}/)
+  if (!year) return null
+  const word = text.toLowerCase().match(/[a-z]{3,}/)
+  const month = word ? MONTHS[word[0].slice(0, 3)] : undefined
+  return Number(year[0]) * 12 + (month ?? fallbackMonth)
+}
+
+function periodRange(period = '') {
+  const [from = '', to = ''] = period.split(/\s*[–—]\s*|\s+-\s+/)
+  const start = monthIndex(from, 1) ?? 0
+  const end = ONGOING.test(to) ? Infinity : monthIndex(to, 12) ?? start
+  return { start, end }
+}
+
 const byRecent = (list) =>
   list
-    .map((item, i) => ({ item, i }))
-    .sort((a, b) => endYear(b.item.period) - endYear(a.item.period) || a.i - b.i) // urutan asli dipertahankan bila tahun sama
+    .map((item, i) => ({ item, i, ...periodRange(item.period) }))
+    .sort((a, b) => b.end - a.end || b.start - a.start || a.i - b.i) // sama persis: urutan asli dipertahankan
     .map(({ item }) => item)
 
 const COLUMNS = [
@@ -193,7 +212,7 @@ export default function Experience() {
       <div className="absolute bottom-0 left-0 w-72 h-72 bg-amber-500/5 rounded-full blur-3xl" aria-hidden="true" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative">
-        <div className="flex items-center gap-4 mb-12" data-aos="fade-right">
+        <div className="flex items-center gap-4 mb-14" data-aos="fade-right">
           <div className="w-10 h-10 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center">
             <Briefcase className="w-5 h-5 text-teal-400" aria-hidden="true" />
           </div>

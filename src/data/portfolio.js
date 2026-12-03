@@ -81,8 +81,9 @@ export const EDUCATION = [
     degree: 'IPA',
     institution: 'SMAS Budi Mulia',
     location: 'Karawang',
-    period: 'July 2017– Mei 2020',
+    period: 'Juli 2017 – Mei 2020',
     gpa: '83,19',
+    gpaLabel: 'Nilai', // tampil "Nilai 83,19"; tanpa field ini otomatis "IPK"
     status: 'Lulus',
     icon: 'graduation',
   },
@@ -220,9 +221,8 @@ export const ORGANIZATIONS = [
     period: 'Oktober 2023 – Desember 2024',
     icon: 'users',
     events: [
-      `Mengoordinasikan seluruh bidang dan menjaga sinergi antarpengurus 
-      dalam pelaksanaan program kerja himpunan selama satu periode kepengurusan.`,
-      'Mengoordinasikan 6 program kerja lintas 4 bidang dan 24 pengurus selama satu periode kepengurusan.',
+      `Mengoordinasikan seluruh bidang dan menjaga sinergi antarpengurus dalam 6 program kerja 
+      lintas 4 bidang yang melibatkan 24 pengurus selama satu periode kepengurusan.`,
       `Mewakili ketua dalam kegiatan organisasi dan membimbing pengurus internal.`,
     ]
   }
@@ -238,7 +238,7 @@ export const PROFESSIONAL_EXPERIENCE = [
   points: [
   'Mendukung pelatihan 300 peserta lewat administrasi dan dokumentasi kegiatan.', 
   `Menyusun daftar pantau sertifikasi 300 karyawan di Excel dengan tanggal kedaluwarsa, 
-  sehingga sertifikat hampir habis cepat terdeteksi.Bertanggung jawab atas administrasi dan dokumentasi kegiatan.`,
+  sehingga sertifikat hampir habis cepat terdeteksi.`,
   `Merapikan 1.256 dokumen karyawan dari sistem lama ke folder terstandar,
    lengkap dengan checklist, siap dipindahkan ke sistem baru.`,
    ],

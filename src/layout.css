@@ -17,7 +17,7 @@ body #hero {
 body section.section-base {
   display: flex;
   flex-direction: column;
-  justify-content: center; /* konten pendek berada di tengah layar, bukan menempel di atas */
+  justify-content: flex-start; /* isi mulai dari atas, jadi judul tiap section selalu di posisi yang sama */
   padding-top: calc(var(--nav-h) + 2rem);
   padding-bottom: 3rem;
 }
