@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { MessageSquare, Clock } from 'lucide-react'
+import { MessageSquare, Clock, Pin } from 'lucide-react'
 import { commentsService } from '../lib/supabase'
 
 export const COMMENT_MAX = 500
@@ -114,7 +114,9 @@ export function useComments() {
 
   const refresh = async () => {
     try {
-      setServer((await commentsService.getAll()) || [])
+      const [list, pinned] = await Promise.all([commentsService.getAll(), commentsService.getPinned()])
+      // komentar tersemat selalu paling atas, tanpa duplikat bila ia juga ada di 100 terbaru
+      setServer(pinned ? [{ ...pinned, pinned: true }, ...(list || []).filter((c) => c.id !== pinned.id)] : list || [])
     } catch {
       /* Supabase belum terhubung / offline: biarkan daftar apa adanya, tanpa pesan teknis */
     } finally {
@@ -165,7 +167,8 @@ export function useComments() {
     return true
   }
 
-  const comments = [...pending, ...server]
+  // urutan: yang disematkan, lalu milik pengunjung ini yang menunggu persetujuan, lalu sisanya
+  const comments = [...server.filter((c) => c.pinned), ...pending, ...server.filter((c) => !c.pinned)]
   return { comments, loading, cooldown, post }
 }
 
@@ -181,7 +184,12 @@ function CommentItem({ comment, index, now }) {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: Math.min(index, 6) * 0.05 }}
-      className="rounded-lg p-3 bg-white/[0.03] border border-slate-700/30"
+      data-pinned={comment.pinned ? 'true' : undefined}
+      className={`rounded-lg p-3 border ${
+        comment.pinned
+          ? 'bg-amber-400/[0.07] border-amber-400/40 shadow-[0_0_24px_rgba(251,191,36,0.08)]'
+          : 'bg-white/[0.03] border-slate-700/30'
+      }`}
     >
       <div className="flex items-start gap-3">
         <div
@@ -195,6 +203,12 @@ function CommentItem({ comment, index, now }) {
           <div className="flex items-center justify-between gap-2 mb-1">
             <span className="font-display font-600 text-sm text-slate-200 truncate">
               {comment.name}
+              {comment.pinned && (
+                <span className="ml-2 inline-flex items-center gap-1 align-middle font-mono text-[10px] px-1.5 py-0.5 rounded border border-amber-400/40 bg-amber-400/10 text-amber-300 whitespace-nowrap">
+                  <Pin className="w-3 h-3" aria-hidden="true" />
+                  Disematkan
+                </span>
+              )}
               {comment.pending && (
                 <span className="ml-2 align-middle font-mono text-[10px] px-1.5 py-0.5 rounded border border-amber-500/40 bg-amber-500/10 text-amber-300 whitespace-nowrap">
                   Menunggu persetujuan

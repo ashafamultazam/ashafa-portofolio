@@ -168,7 +168,7 @@ export default function Certifications() {
       <div className="absolute bottom-10 left-0 w-80 h-80 bg-violet-500/5 rounded-full blur-3xl" aria-hidden="true" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative">
-        <div className="flex items-center gap-4 mb-3" data-aos="fade-right">
+        <div className="flex items-center gap-4 mb-10" data-aos="fade-right">
           <div className="w-10 h-10 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center">
             <Award className="w-5 h-5 text-teal-400" aria-hidden="true" />
           </div>
@@ -178,9 +178,6 @@ export default function Certifications() {
           </div>
           <div className="flex-1 h-px bg-gradient-to-r from-teal-500/20 to-transparent ml-4" />
         </div>
-        <p className="text-sm text-slate-400 mb-8 max-w-2xl" data-aos="fade-up">
-          {CERTIFICATIONS.length} sertifikat dalam {CERT_CATEGORIES.length} kategori. Pilih kategori di bawah, lalu klik sertifikat untuk melihat pratinjaunya.
-        </p>
 
         {/* kategori: pill oval di tengah, latar transparan + blur */}
         <div className="flex justify-center" data-aos="fade-up">

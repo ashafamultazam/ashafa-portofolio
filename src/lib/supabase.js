@@ -27,6 +27,25 @@ export const commentsService = {
     return data
   },
 
+  // Komentar yang disematkan pemilik (pinned = true, dan sudah disetujui). Diambil terpisah supaya tetap
+  // tampil walau sudah lama (getAll hanya memuat 100 terbaru). Kalau kolom `pinned` belum dibuat di
+  // database (lihat supabase-sematkan-komentar.sql), hasilnya null dan komentar biasa tetap tampil normal.
+  async getPinned() {
+    try {
+      const { data, error } = await supabase
+        .from('comments')
+        .select(COMMENT_COLUMNS)
+        .eq('approved', true)
+        .eq('pinned', true)
+        .order('created_at', { ascending: false })
+        .limit(1)
+      if (error) return null
+      return data?.[0] || null
+    } catch {
+      return null
+    }
+  },
+
   // Kirim komentar baru. Hanya name & message yang dikirim; kolom approved/created_at
   // ditentukan server (lihat supabase-keamanan.sql), jadi pengunjung tidak bisa menyetujui
   // komentarnya sendiri atau memalsukan tanggal. Tanpa .select() karena komentar baru
