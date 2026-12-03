@@ -77,7 +77,15 @@ export const EDUCATION = [
     Menyelesaikan tugas akhir tentang Segmentasi produk laptop pada E-Commerce Tokopedia menggunakan K-Means Clustering 
     serta proyek analisis data yang dapat dilihat di bagian Projects.`,
   },
-  
+    {
+    degree: 'IPA',
+    institution: 'SMAS Budi Mulia',
+    location: 'Karawang',
+    period: 'July 2017– Mei 2020',
+    gpa: '83,19',
+    status: 'Lulus',
+    icon: 'graduation',
+  },
 ]
 
 // Kategori sertifikasi. `category` di tiap sertifikat harus salah satu id di bawah.
@@ -112,7 +120,6 @@ export const CERTIFICATIONS = [
     period: 'Agustus 6 – Desember 31, 2024',
     topics: ['Data Analysis', 'Python', 'Data Visualization', 'SQL', 'Basic Statistics', 'Data Cleansing', 'Power BI', 'Google Collab'],
     preview: 'sertif-msib.webp',
-    link: 'https://drive.google.com/file/d/1Xlvs3Ct9decvMifMKXS2msD485TXeH5z/view?usp=drive_link',
     highlight: true,
   },
   {
@@ -140,7 +147,7 @@ export const CERTIFICATIONS = [
     preview: 'halotech-data-analyst.webp',
   },
   {
-    title: 'TOEFL ITP / ELT (450)',
+    title: 'TOEFL ITP (450)',
     category: 'kompetensi',
     issuer: 'Pusat Bahasa UNPAD',
     period: '25 Juli 2026 – 25 Juli 2028',
@@ -215,9 +222,8 @@ export const ORGANIZATIONS = [
     events: [
       `Mengoordinasikan seluruh bidang dan menjaga sinergi antarpengurus 
       dalam pelaksanaan program kerja himpunan selama satu periode kepengurusan.`,
-      'Mewakili ketua dalam kegiatan organisasi serta membimbing pengurus internal.',
-      `Bertanggung jawab atas 6 program kerja dari 4 bidang yang 
-      melibatkan 24 pengurus selama satu periode.`,
+      'Mengoordinasikan 6 program kerja lintas 4 bidang dan 24 pengurus selama satu periode kepengurusan.',
+      `Mewakili ketua dalam kegiatan organisasi dan membimbing pengurus internal.`,
     ]
   }
 ]
@@ -230,12 +236,22 @@ export const PROFESSIONAL_EXPERIENCE = [
   location: 'Indramayu',
   icon: 'briefcase',
   points: [
-  'Menjadi panitia pelatihan karyawan dengan 300 peserta.', 
-  'Bertanggung jawab atas administrasi dan dokumentasi kegiatan.',
-  `Membangun database sertifikasi dan pelatihan untuk ±300 karyawan di Excel dengan pelacakan masa berlaku sertifikat, 
-  sehingga pencarian data dan pemantauan sertifikat yang akan kedaluwarsa jadi lebih cepat.`,
-  `Mengaudit dan menstandarkan 1.256 dokumen karyawan dari sistem lama ke struktur folder terstandar dengan checklist kelengkapan, 
-  sehingga data siap dimigrasikan ke sistem baru.`,
+  'Mendukung pelatihan 300 peserta lewat administrasi dan dokumentasi kegiatan.', 
+  `Menyusun daftar pantau sertifikasi 300 karyawan di Excel dengan tanggal kedaluwarsa, 
+  sehingga sertifikat hampir habis cepat terdeteksi.Bertanggung jawab atas administrasi dan dokumentasi kegiatan.`,
+  `Merapikan 1.256 dokumen karyawan dari sistem lama ke folder terstandar,
+   lengkap dengan checklist, siap dipindahkan ke sistem baru.`,
+   ],
+  },
+  {
+  role: 'Perancang & Administrator Data',
+  company: 'PT Dua Kelinci',
+  type: 'Magang',
+  period: 'November 2026 – Saat ini',
+  location: 'Jakarta Utara',
+  icon: 'briefcase',
+  points: [
+  'Melakukan analisis data recruitment hingga menghasilkan dashboard analysis yang baik',
    ],
   },
 ]
@@ -288,7 +304,7 @@ export const STATS = [
   { label: 'IPK', value: 3.36, suffix: '', prefix: '', decimals: 2 },
   { label: 'Sertifikasi', value: CERTIFICATIONS.length, suffix: '', prefix: '' },
   { label: 'Jam Bootcamp', value: 200, suffix: '+', prefix: '' },
-  { label: 'Proyek Selesai', value: PROJECTS.length, suffix: '', prefix: '' },
+  { label: 'Proyek Selesai', value: 12, suffix: '+', prefix: '' },
 ]
 
 // ─── Tech stack untuk bagian Keahlian (ikon dirender di Skills.jsx) ───────────
@@ -330,7 +346,7 @@ export const TECH_GROUPS = [
   },
 ]
 
-export const SOFT_SKILLS = ['Problem Solving', 'Team Collaboration', 'Communication', 'Leadership']
+export const SOFT_SKILLS = ['Problem Solving', 'Team Collaboration', 'Communication', 'Leadership', 'Data Storytelling', 'Agile',]
 
 export const MUSIC = {
   url: 'https://open.spotify.com/playlist/6C4bnO2NFT2RjNU7CUAW1R?si=dc4f9c5063d648fa',
