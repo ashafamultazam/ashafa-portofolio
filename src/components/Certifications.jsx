@@ -2,9 +2,9 @@ import { useMemo, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Award, Calendar, ChevronDown, Eye, Star } from 'lucide-react'
 import { CERTIFICATIONS, CERT_CATEGORIES } from '../data/portfolio'
-import { thumbUrl } from '../lib/assets'
+import { previewUrl } from '../lib/assets'
 import { spotlight } from '../lib/spotlight'
-import IconTile from './IconTile'
+import { getIcon } from '../lib/icons'
 import CertThumb from './CertThumb'
 import CertViewer from './CertViewer'
 import './neon.css'
@@ -17,7 +17,8 @@ import './neon.css'
 const INITIAL_VISIBLE = 6 // sisanya di balik tombol "Lihat semua", supaya halaman tidak terlalu panjang
 const MAX_TOPICS = 3
 
-function CategoryTab({ cat, count, selected, onSelect, tabRef, onKeyDown }) {
+function CategoryPill({ cat, count, selected, reduce, onSelect, tabRef, onKeyDown }) {
+  const Icon = getIcon(cat.icon)
   return (
     <button
       ref={tabRef}
@@ -29,22 +30,27 @@ function CategoryTab({ cat, count, selected, onSelect, tabRef, onKeyDown }) {
       tabIndex={selected ? 0 : -1}
       onClick={onSelect}
       onKeyDown={onKeyDown}
-      onPointerMove={spotlight}
-      style={{ '--neon': cat.color }}
-      className="cat-card spot w-full min-h-[44px]"
+      className={`relative inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 sm:px-6 rounded-full text-[13px] sm:text-sm font-medium whitespace-nowrap transition-colors duration-300 ${
+        selected ? 'text-white' : 'text-slate-400 hover:text-slate-100'
+      }`}
     >
-      <span className="flex items-start gap-4">
-        <IconTile name={cat.icon} color={cat.color} size="lg" />
-        <span className="min-w-0 flex-1">
-          <span className="flex items-baseline justify-between gap-3">
-            <span className="font-display font-700 text-lg text-slate-100">{cat.label}</span>
-            <span className="font-mono text-xs tabular-nums" style={{ color: cat.color }}>
-              {count} sertifikat
-            </span>
-          </span>
-          <span className="block text-sm text-slate-400 leading-relaxed mt-1">{cat.desc}</span>
-        </span>
-      </span>
+      {/* latar penanda aktif: bergeser mulus dari satu pill ke pill lain (hanya transform) */}
+      {selected && (
+        <motion.span
+          layoutId="cert-pill-active"
+          aria-hidden="true"
+          transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 36 }}
+          className="absolute inset-0 rounded-full border"
+          style={{
+            background: `linear-gradient(180deg, ${cat.color}33, ${cat.color}14)`,
+            borderColor: `${cat.color}66`,
+            boxShadow: `0 0 22px ${cat.color}40, inset 0 1px 0 rgba(255,255,255,0.12)`,
+          }}
+        />
+      )}
+      <Icon className="relative w-4 h-4 hidden sm:block transition-colors" style={{ color: selected ? cat.color : undefined }} aria-hidden="true" />
+      <span className="relative">{cat.label}</span>
+      <span className="sr-only">, {count} sertifikat</span>
     </button>
   )
 }
@@ -60,7 +66,7 @@ function CertCard({ cert, cat, index, reduce, onOpen }) {
       transition={{ duration: 0.45, delay: Math.min(index, 8) * 0.05, ease: [0.22, 1, 0.36, 1] }}
     >
       <article onPointerMove={spotlight} style={{ '--neon': color }} className="spot group h-full rounded-2xl overflow-hidden flex flex-col">
-        <CertThumb src={thumbUrl(cert.preview)} title={cert.title} icon={cat.icon} color={color}>
+        <CertThumb src={previewUrl(cert.preview)} title={cert.title} icon={cat.icon} color={color}>
           {cert.highlight && (
             <span
               className="absolute top-3 left-3 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-navy-950/90 border border-white/10 font-mono text-[11px] font-medium"
@@ -173,22 +179,29 @@ export default function Certifications() {
           <div className="flex-1 h-px bg-gradient-to-r from-teal-500/20 to-transparent ml-4" />
         </div>
         <p className="text-sm text-slate-400 mb-8 max-w-2xl" data-aos="fade-up">
-          {CERTIFICATIONS.length} sertifikat dalam {CERT_CATEGORIES.length} kategori. Pilih kategori, lalu klik sertifikat untuk melihat pratinjaunya.
+          {CERTIFICATIONS.length} sertifikat dalam {CERT_CATEGORIES.length} kategori. Pilih kategori di bawah, lalu klik sertifikat untuk melihat pratinjaunya.
         </p>
 
-        {/* tiga kartu kategori */}
-        <div role="tablist" aria-label="Kategori sertifikasi" className="grid md:grid-cols-3 gap-4" data-aos="fade-up">
-          {CERT_CATEGORIES.map((c, i) => (
-            <CategoryTab
-              key={c.id}
-              cat={c}
-              count={grouped[c.id].length}
-              selected={c.id === catId}
-              onSelect={() => select(c.id)}
-              onKeyDown={(e) => onTabKeyDown(e, i)}
-              tabRef={(el) => (tabRefs.current[i] = el)}
-            />
-          ))}
+        {/* kategori: pill oval di tengah, latar transparan + blur */}
+        <div className="flex justify-center" data-aos="fade-up">
+          <div
+            role="tablist"
+            aria-label="Kategori sertifikasi"
+            className="inline-flex items-center gap-1 p-1.5 rounded-full border border-white/10 bg-white/[0.05] backdrop-blur-xl shadow-[0_10px_40px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.06)]"
+          >
+            {CERT_CATEGORIES.map((c, i) => (
+              <CategoryPill
+                key={c.id}
+                cat={c}
+                count={grouped[c.id].length}
+                selected={c.id === catId}
+                reduce={reduce}
+                onSelect={() => select(c.id)}
+                onKeyDown={(e) => onTabKeyDown(e, i)}
+                tabRef={(el) => (tabRefs.current[i] = el)}
+              />
+            ))}
+          </div>
         </div>
 
         <p className="sr-only" aria-live="polite">

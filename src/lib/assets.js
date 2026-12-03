@@ -1,6 +1,6 @@
 // ─── Lokasi aset sertifikat (satu-satunya tempat yang perlu diubah) ───
 //
-//   public/preview/thumb/   → gambar pratinjau sertifikat (.webp)   (field `preview` di portfolio.js)
+//   public/preview/   → gambar pratinjau sertifikat (.webp)   (field `preview` di portfolio.js)
 //
 // Di portfolio.js cukup tulis NAMA FILE-nya, mis. preview: 'aws-ai-academy.webp'.
 // Situs hanya menampilkan gambar pratinjau; file PDF tidak dipublikasikan.
@@ -9,14 +9,14 @@
 
 const BASE = import.meta.env.BASE_URL
 
-export const THUMB_DIR = 'preview/thumb'
+export const PREVIEW_DIR = 'preview'
 
 const isExternal = (s) => /^https?:\/\//i.test(s)
 
 // Encode tiap segmen supaya spasi, (, ), # di nama file tidak merusak URL
 const encodePath = (p) => p.split('/').map(encodeURIComponent).join('/')
 
-export const thumbUrl = (name) => {
+export const previewUrl = (name) => {
   if (!name) return null
-  return isExternal(name) ? name : `${BASE}${THUMB_DIR}/${encodePath(name)}`
+  return isExternal(name) ? name : `${BASE}${PREVIEW_DIR}/${encodePath(name)}`
 }

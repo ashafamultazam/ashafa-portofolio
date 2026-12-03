@@ -126,41 +126,6 @@
   outline-offset: 3px;
 }
 
-/* ─── Kartu kategori sertifikasi (tab) ───────────────── */
-.cat-card {
-  display: block;
-  text-align: left;
-  border-radius: 18px;
-  padding: 1.15rem 1.25rem 1.3rem;
-  cursor: pointer;
-}
-.cat-card::after {
-  content: '';
-  position: absolute;
-  left: 1.25rem;
-  right: 1.25rem;
-  bottom: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--neon);
-  box-shadow: 0 0 12px var(--neon);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.cat-card[aria-selected='true'] {
-  border-color: color-mix(in srgb, var(--neon) 65%, transparent);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--neon) 11%, rgba(15, 23, 42, 0.92)), rgba(8, 12, 28, 0.96));
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--neon) 26%, transparent),
-    0 0 34px color-mix(in srgb, var(--neon) 24%, transparent),
-    0 22px 40px -24px rgba(0, 0, 0, 0.85);
-}
-.cat-card[aria-selected='true']::after { transform: scaleX(1); }
-@media (hover: hover) {
-  .cat-card:not([aria-selected='true']):hover { transform: translateY(-2px); }
-}
-
 /* ─── Skeleton saat gambar dimuat ────────────────────── */
 .thumb-skeleton {
   background: linear-gradient(90deg, rgba(30, 41, 59, 0.7) 25%, rgba(51, 65, 85, 0.7) 37%, rgba(30, 41, 59, 0.7) 63%);

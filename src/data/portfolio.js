@@ -81,7 +81,7 @@ export const EDUCATION = [
 ]
 
 // Kategori sertifikasi. `category` di tiap sertifikat harus salah satu id di bawah.
-// Thumbnail = nama file di public/preview/thumb/ (lihat src/lib/assets.js). Hanya gambar, tidak ada PDF yang dipublikasikan.
+// Gambar pratinjau = nama file di public/preview/ (lihat src/lib/assets.js). Hanya gambar, tidak ada PDF yang dipublikasikan.
 export const CERT_CATEGORIES = [
   { id: 'pelatihan', label: 'Pelatihan', desc: 'Bootcamp, kursus, dan program pelatihan yang saya ikuti.', icon: 'book', color: '#2DD4BF' },
   { id: 'kompetensi', label: 'Kompetensi', desc: 'Kemampuan yang terukur: bahasa, vokasi, dan sertifikasi profesi.', icon: 'badge', color: '#FBBF24' },

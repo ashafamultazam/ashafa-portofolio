@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { thumbUrl } from '../lib/assets'
+import { previewUrl } from '../lib/assets'
 import IconTile from './IconTile'
 
 /**
@@ -107,7 +107,7 @@ export default function CertViewer({ items, index, color, icon, onClose, onNavig
   // muat lebih awal gambar sebelum/sesudahnya supaya pindah terasa instan
   useEffect(() => {
     ;[index - 1, index + 1].forEach((i) => {
-      if (items[i]) new Image().src = thumbUrl(items[i].preview)
+      if (items[i]) new Image().src = previewUrl(items[i].preview)
     })
   }, [index, items])
 
@@ -176,7 +176,7 @@ export default function CertViewer({ items, index, color, icon, onClose, onNavig
             style={{ touchAction: 'pan-y' }}
             className="max-w-full"
           >
-            <ViewerImage src={thumbUrl(cert.preview)} alt={`Pratinjau sertifikat ${cert.title}`} reduce={reduce} />
+            <ViewerImage src={previewUrl(cert.preview)} alt={`Pratinjau sertifikat ${cert.title}`} reduce={reduce} />
           </motion.div>
         </div>
 

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import IconTile from './IconTile'
 
 /**
- * Thumbnail sertifikat (gambar .webp dari public/preview/thumb/).
+ * Thumbnail sertifikat (gambar .webp dari public/preview/).
  * - ruang gambar dipesan lewat aspect-ratio, jadi layout tidak melompat saat gambar tiba (CLS)
  * - skeleton saat memuat, fade-in setelah siap
  * - kalau gambar gagal dimuat: tampilkan ikon kategori, bukan kotak rusak
