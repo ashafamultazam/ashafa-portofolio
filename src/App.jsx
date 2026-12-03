@@ -3,6 +3,7 @@ import { initReveal } from './lib/reveal'
 import './layout.css'
 
 import CustomCursor from './components/CustomCursor'
+import ScrollProgress from './components/ScrollProgress'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -55,6 +56,7 @@ export default function App() {
     <div className="relative min-h-screen bg-navy-900">
       <a href="#main" className="skip-link">Lompat ke konten utama</a>
       <CustomCursor />
+      <ScrollProgress />
       <Navbar />
 
       <main id="main">

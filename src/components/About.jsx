@@ -119,7 +119,7 @@ export default function About() {
                   transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
                   className="absolute bottom-10 -left-4 glass rounded-lg px-3 py-1.5 border border-amber-500/20"
                 >
-                  <span className="font-mono text-xs text-amber-400">{PERSONAL.title} 📊</span>
+                  <span className="font-mono text-xs text-amber-400">{PERSONAL.title}</span>
                 </motion.div>
               </div>
 

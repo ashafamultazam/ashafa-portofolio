@@ -82,21 +82,104 @@
   50%      { box-shadow: 0 0 24px color-mix(in srgb, var(--neon) 22%, transparent), inset 0 1px 0 rgba(255,255,255,.05); }
 }
 
-/* ─── Kartu sertifikat 3D ────────────────────────────── */
-.cert-card {
+/* ─── Kartu dengan cahaya mengikuti kursor (.spot) ────────
+   Dipakai Experience, Certifications. Warna lewat variabel --neon; posisi cahaya lewat --mx/--my
+   (diisi oleh src/lib/spotlight.js). Di layar sentuh efek cahaya dimatikan. */
+.spot {
   --neon: #2dd4bf;
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.8), rgba(8, 12, 28, 0.94));
+  border: 1px solid color-mix(in srgb, var(--neon) 16%, rgba(148, 163, 184, 0.14));
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s, background 0.3s;
+}
+.spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  background: radial-gradient(
+    260px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--neon) 18%, transparent),
+    transparent 70%
+  );
+}
+@media (hover: hover) {
+  .spot:hover {
+    border-color: color-mix(in srgb, var(--neon) 50%, transparent);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--neon) 22%, transparent),
+      0 22px 44px -22px rgba(0, 0, 0, 0.8),
+      0 0 40px color-mix(in srgb, var(--neon) 14%, transparent);
+  }
+  .spot:hover::before { opacity: 1; }
+}
+/* kartu yang isinya satu tombol "stretched": tampilkan cincin fokus di kartu, bukan di teks */
+.spot:has(:focus-visible) {
+  outline: 2px solid #2dd4bf;
+  outline-offset: 3px;
+}
+
+/* ─── Kartu kategori sertifikasi (tab) ───────────────── */
+.cat-card {
+  display: block;
+  text-align: left;
   border-radius: 18px;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(8, 12, 28, 0.96));
-  border: 1px solid rgba(148, 163, 184, 0.15);
-  overflow: hidden;
-  transition: box-shadow 0.5s, border-color 0.5s;
+  padding: 1.15rem 1.25rem 1.3rem;
+  cursor: pointer;
 }
-.cert-card[data-active='true'] {
-  border-color: color-mix(in srgb, var(--neon) 60%, transparent);
+.cat-card::after {
+  content: '';
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--neon);
+  box-shadow: 0 0 12px var(--neon);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cat-card[aria-selected='true'] {
+  border-color: color-mix(in srgb, var(--neon) 65%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--neon) 11%, rgba(15, 23, 42, 0.92)), rgba(8, 12, 28, 0.96));
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--neon) 30%, transparent),
-    0 0 32px color-mix(in srgb, var(--neon) 38%, transparent),
-    0 0 90px color-mix(in srgb, var(--neon) 20%, transparent),
-    0 30px 60px -20px rgba(0, 0, 0, 0.7);
+    0 0 0 1px color-mix(in srgb, var(--neon) 26%, transparent),
+    0 0 34px color-mix(in srgb, var(--neon) 24%, transparent),
+    0 22px 40px -24px rgba(0, 0, 0, 0.85);
 }
-.cert-card[data-active='false'] { cursor: pointer; }
+.cat-card[aria-selected='true']::after { transform: scaleX(1); }
+@media (hover: hover) {
+  .cat-card:not([aria-selected='true']):hover { transform: translateY(-2px); }
+}
+
+/* ─── Skeleton saat gambar dimuat ────────────────────── */
+.thumb-skeleton {
+  background: linear-gradient(90deg, rgba(30, 41, 59, 0.7) 25%, rgba(51, 65, 85, 0.7) 37%, rgba(30, 41, 59, 0.7) 63%);
+  background-size: 400% 100%;
+  animation: thumb-shimmer 1.4s ease infinite;
+}
+@keyframes thumb-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* ─── Animasi buka/tutup pratinjau sertifikat (CertViewer) ─────
+   Murni CSS; saat ditutup CertViewer menunggu animasi selesai lalu melepas elemennya.
+   Pengguna dengan prefers-reduced-motion otomatis tanpa animasi (aturan global di index.css). */
+@keyframes cv-fade-in  { from { opacity: 0 } to { opacity: 1 } }
+@keyframes cv-fade-out { from { opacity: 1 } to { opacity: 0 } }
+@keyframes cv-pop-in   { from { opacity: 0; transform: translateY(12px) scale(0.97) } to { opacity: 1; transform: none } }
+@keyframes cv-pop-out  { from { opacity: 1; transform: none } to { opacity: 0; transform: translateY(8px) scale(0.98) } }
+.cv-backdrop { animation: cv-fade-in 0.2s ease-out both; }
+.cv-panel    { animation: cv-pop-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.cv-backdrop[data-closing='true'] { animation: cv-fade-out 0.17s ease-in both; }
+.cv-backdrop[data-closing='true'] .cv-panel { animation: cv-pop-out 0.17s ease-in both; }

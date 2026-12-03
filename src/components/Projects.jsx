@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Layers, ExternalLink, Github, Tag, FileText } from 'lucide-react'
 import { PROJECTS, PERSONAL } from '../data/portfolio'
+import IconTile from './IconTile'
 
 const BASE = import.meta.env.BASE_URL
 const THUMB_RATIO = 'aspect-[2/1]'    
@@ -34,8 +35,8 @@ function Thumb({ project }) {
           className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
         />
       ) : (
-        <div className="w-full h-full flex items-center justify-center text-5xl bg-gradient-to-br from-teal-500/10 to-amber-500/5">
-          {project.icon}
+        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-teal-500/10 to-amber-500/5">
+          <IconTile name={project.icon} size="lg" />
         </div>
       )}
 
@@ -103,7 +104,7 @@ export default function Projects() {
                 <div className="p-6">
                   <div className="flex items-start justify-between gap-3 mb-4">
                     <div className="flex items-center gap-3">
-                      <span className="text-3xl">{project.icon}</span>
+                      <IconTile name={project.icon} size="lg" />
                       <div>
                         <h3 className="font-display font-700 text-base text-slate-100">{project.title}</h3>
                         <span className="inline-block mt-1 px-2 py-0.5 bg-teal-500/10 border border-teal-500/20 rounded text-xs font-mono text-teal-400">

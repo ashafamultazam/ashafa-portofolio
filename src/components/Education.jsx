@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { GraduationCap, Calendar, MapPin, Award } from 'lucide-react'
 import { EDUCATION } from '../data/portfolio'
+import IconTile from './IconTile'
 
 export default function Education() {
   return (
@@ -44,7 +45,7 @@ export default function Education() {
                   <div className="p-6">
                     <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
                       <div className="flex items-center gap-3">
-                        <span className="text-3xl">{edu.icon}</span>
+                        <IconTile name={edu.icon} size="lg" />
                         <div>
                           <h3 className="font-display font-700 text-xl text-slate-100">{edu.degree}</h3>
                           <p className="text-teal-400 font-medium mt-0.5">{edu.institution}</p>
